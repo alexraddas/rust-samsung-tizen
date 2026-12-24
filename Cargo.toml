@@ -1,0 +1,25 @@
+[package]
+name = "rust-samsung-tizen"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "HomeControl driver `samsung-tizen`: Samsung Tizen TVs: IP Control over TLS (incl. DHE-1024 for 2018 sets), wss remote keys, Frame art mode."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/alexraddas/rust-samsung-tizen"
+publish = false
+
+[lib]
+name = "samsung"
+
+[dependencies]
+hc-driver-sdk = { git = "https://github.com/alexraddas/rust-driver-sdk", tag = "v0.1.0" }
+anyhow = "1.0.105"
+async-trait = "0.1.92"
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+ring = "0.17.14"
+serde_json = { version = "1.0.154", features = ["preserve_order"] }
+tokio-tungstenite = { version = "0.30.0", default-features = false, features = ["connect", "handshake"] }
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync"] }
+
+[dev-dependencies]
+tokio = { version = "1.54.1", default-features = false, features = ["rt", "macros", "io-util", "net", "time", "sync", "test-util"] }
